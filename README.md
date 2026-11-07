@@ -111,8 +111,8 @@ Linux builds (AppImage, .deb) are in development. Follow this repo for updates!
 
 ### Prerequisites
 
-- Node.js 18+ 
-- npm or yarn
+- Node.js 20.19+ or 22.12+ (required by Vite 7)
+- npm
 
 ### Development Setup
 
@@ -128,7 +128,8 @@ cd app
 npm install
 
 # Run in development mode (Vite on :5173 + Electron)
-npm run electron:dev
+# NODE_ENV=development is required: without it Electron loads the last dist/ build
+NODE_ENV=development npm run electron:dev
 ```
 
 ### Building Distributables
@@ -173,8 +174,15 @@ flowchart TD
     DB -->|"export / import"| Files["Backup file"]
 ```
 
-A rendered diagram is in [`docs/diagrams/JDEX.architecture.svg`](docs/diagrams/JDEX.architecture.svg)
-(source: `docs/diagrams/JDEX.architecture.json`).
+<!-- archify:start -->
+### System map
+
+![System map](docs/diagrams/JDEX.architecture.svg)
+
+Interactive: [`docs/diagrams/JDEX.architecture.html`](docs/diagrams/JDEX.architecture.html)
+— search, trace routes, compare roles. Source of truth is the typed IR
+[`JDEX.architecture.json`](docs/diagrams/JDEX.architecture.json); edit that, never the HTML.
+<!-- archify:end -->
 
 ---
 

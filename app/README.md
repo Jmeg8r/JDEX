@@ -2,12 +2,12 @@
 
 <div align="center">
   <img src="public/jdex-icon.svg" alt="JDex Logo" width="128" height="128">
-  
-  **Personal Knowledge Organization Made Simple**
-  
-  [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-  [![Version](https://img.shields.io/badge/version-2.0.0-green.svg)](https://github.com/As-The-Geek-Learns/JDEX/releases)
-  [![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg)](https://github.com/As-The-Geek-Learns/JDEX)
+
+**Personal Knowledge Organization Made Simple**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![Version](https://img.shields.io/badge/version-2.0.1-green.svg)](https://github.com/As-The-Geek-Learns/JDEX/releases)
+[![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg)](https://github.com/As-The-Geek-Learns/JDEX)
 </div>
 
 ---
@@ -46,7 +46,7 @@ Every item has a unique identifier. Need that invoice? It's in `11.01`. Need the
 
 - 🗂️ **Visual Index Management** - Browse and manage your Johnny Decimal categories with a clean, modern interface
 - 🔍 **Instant Search** - Find any item by number or title in milliseconds
-- 📊 **SQLite Backend** - Your index is stored in a portable, reliable database
+- 📊 **SQLite Backend** - Your index is a SQLite database (sql.js), saved locally and exportable
 - 🎨 **Clean UI** - Built with React and Tailwind CSS for a beautiful experience
 - 💾 **Local-First** - Your data stays on your machine, no cloud required
 - 🔄 **Import/Export** - Backup and share your organizational structure
@@ -60,12 +60,14 @@ Every item has a unique identifier. Need that invoice? It's in `11.01`. Need the
 
 1. Download the latest `.dmg` file from [Releases](https://github.com/As-The-Geek-Learns/JDEX/releases)
 2. Open the DMG and drag JDex to Applications
-3. First launch: Right-click → Open (macOS security requirement for unsigned apps)
+3. If macOS blocks the first launch (for example, a build that was not notarized), right-click → Open
 4. Subsequent launches: Just double-click
 
-### Windows (Coming Soon)
+### Windows
 
-Windows builds are in development. Follow this repo for updates!
+1. Download `JDex Setup 2.0.1.exe` (installer) or `JDex 2.0.1.exe` (portable) from [Releases](https://github.com/As-The-Geek-Learns/JDEX/releases)
+2. Run the installer or portable executable
+3. The app is EV code signed by FTL Consulting LLC
 
 ### Linux (Coming Soon)
 
@@ -107,8 +109,8 @@ Linux builds (AppImage, .deb) are in development. Follow this repo for updates!
 
 ### Prerequisites
 
-- Node.js 18+
-- npm or yarn
+- Node.js 20.19+ or 22.12+ (required by Vite 7)
+- npm
 
 ### Development Setup
 
@@ -117,11 +119,15 @@ Linux builds (AppImage, .deb) are in development. Follow this repo for updates!
 git clone https://github.com/As-The-Geek-Learns/JDEX.git
 cd JDEX
 
+# The app lives in app/
+cd app
+
 # Install dependencies
 npm install
 
-# Run in development mode
-npm run electron:dev
+# Run in development mode (Vite on :5173 + Electron)
+# NODE_ENV=development is required: without it Electron loads the last dist/ build
+NODE_ENV=development npm run electron:dev
 ```
 
 ### Building Distributables
@@ -133,16 +139,17 @@ npm run electron:build
 # Output will be in dist-electron/
 ```
 
+Per-platform builds: `npm run electron:build:mac`, `electron:build:win`, `electron:build:linux`.
 For detailed build instructions, see [DISTRIBUTION-SETUP.md](DISTRIBUTION-SETUP.md)
 
 ---
 
 ## Technology Stack
 
-- **Frontend:** React 18, Tailwind CSS
-- **Desktop Framework:** Electron 28
-- **Database:** SQLite (via sql.js)
-- **Build System:** Vite, electron-builder
+- **Frontend:** React 18, Tailwind CSS 3.4
+- **Desktop Framework:** Electron 35
+- **Database:** SQLite via sql.js (WebAssembly)
+- **Build System:** Vite 7, electron-builder 26
 - **Icons:** Lucide React
 
 ---
@@ -150,15 +157,16 @@ For detailed build instructions, see [DISTRIBUTION-SETUP.md](DISTRIBUTION-SETUP.
 ## Project Structure
 
 ```
-jdex/
-├── public/           # Static assets
-├── src/              # React application source
-│   ├── components/   # React components
-│   ├── services/     # Database and business logic
-│   └── utils/        # Helper functions
-├── electron/         # Electron main process
-├── build/            # Build resources (icons, entitlements)
-└── dist-electron/    # Build output
+app/
+├── electron/main.js  # Electron main process (package.json "main")
+├── src/
+│   ├── App.jsx       # React UI (single-file app)
+│   ├── db.js         # sql.js database: schema, CRUD, search, import/export
+│   └── utils/        # Validation and error helpers
+├── public/           # Static assets (icon)
+├── scripts/          # Icon generation, notarization, Windows signing
+├── build/            # Icons and entitlements (generated or added by the build; not committed)
+└── dist-electron/    # Build output (generated)
 ```
 
 ---
@@ -169,7 +177,7 @@ jdex/
 - [x] SQLite database backend
 - [x] Search functionality
 - [x] macOS distribution
-- [ ] Windows distribution
+- [x] Windows distribution (EV code signed)
 - [ ] Linux distribution
 - [ ] File system integration (create/manage actual folders)
 - [ ] Cloud sync options
@@ -238,6 +246,6 @@ MIT License - see [LICENSE](LICENSE) for details.
 
 <div align="center">
   Made with ☕ by James Cruce
-  
-  [Download](https://github.com/As-The-Geek-Learns/JDEX/releases) • [Documentation](https://github.com/As-The-Geek-Learns/JDEX/wiki) • [Report Bug](https://github.com/As-The-Geek-Learns/JDEX/issues)
+
+[Download](https://github.com/As-The-Geek-Learns/JDEX/releases) • [Documentation](https://github.com/As-The-Geek-Learns/JDEX/wiki) • [Report Bug](https://github.com/As-The-Geek-Learns/JDEX/issues)
 </div>

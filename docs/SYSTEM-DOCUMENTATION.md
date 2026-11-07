@@ -381,9 +381,9 @@ Your Johnny Decimal system organizes everything in your digital life across mult
 
 **On MacBook Pro:**
 ```bash
-# Download and run the Mac script
-chmod +x create-jd-folders-mac.sh
-./create-jd-folders-mac.sh
+# From the repo root (script: scripts/create-jd-folders-mac.sh)
+chmod +x scripts/create-jd-folders-mac.sh
+./scripts/create-jd-folders-mac.sh
 ```
 
 This creates:
@@ -394,7 +394,7 @@ This creates:
 ```powershell
 # Run in PowerShell as Administrator
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-.\create-jd-folders-windows.ps1
+.\scripts\create-jd-folders-windows.ps1
 ```
 
 This creates:
@@ -405,7 +405,7 @@ This creates:
 
 **Option A: Run in Browser (Quick Start)**
 ```bash
-cd jdex-project/app
+cd app
 npm install
 npm run dev
 ```
@@ -413,11 +413,11 @@ Open http://localhost:5173
 
 **Option B: Build Desktop App**
 ```bash
-cd jdex-project/app
+cd app
 npm install
 npm run electron:build
 ```
-This creates installable apps in `dist-electron/`
+This creates installable apps in `app/dist-electron/`
 
 ### Step 3: Configure Email Folders
 
@@ -429,15 +429,18 @@ See [Email Organization](#email-organization) section.
 
 ### Creating New Items
 
-1. Click **+ New Item** button
-2. Select the category from dropdown
-3. The JD number auto-generates (e.g., `22.01` for first item in PowerCLI Scripts)
+1. Click **New Item (XX.XX.XX)** in the sidebar
+2. Select the folder container from the dropdown
+3. The JD number auto-generates (e.g., `22.01.01` for the first item in folder `22.01`)
 4. Enter name and details
 5. Set sensitivity level:
+   - **Inherit from Folder** → use the folder's level
    - **Standard** → iCloud + backups
    - **Sensitive** → ProtonDrive only
    - **Work** → Work OneDrive only
 6. Click **Create Item**
+
+Use **New Folder (XX.XX)** to add the folder containers (e.g., `22.01`) that items live in.
 
 ### Searching
 
@@ -455,9 +458,9 @@ Use it first! The JDex is your source of truth.
 
 - **Backup** → Exports SQLite database file
 - **JSON** → Exports human-readable JSON
-- **Import Backup** → Restores from SQLite file
+- **Import Backup** → Restores from SQLite file (`.sqlite`)
 
-The database is also auto-saved to browser localStorage.
+The database is also auto-saved to the Electron window's `localStorage` (key `jdex_database_v2`).
 
 ---
 
